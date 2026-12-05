@@ -172,16 +172,23 @@
       <div class="btns">
         <a class="btn primary" href="./tno-map-presets.user.js">
           <span class="btn-title">1. 安装一键切换插件 (.user.js)</span>
-          <span class="btn-sub">装一次永久自动出现「地图预设 ▾」按钮（电脑 / 手机支持脚本浏览器）</span>
+          <span class="btn-sub">iPhone（Safari + Stay/Userscripts）& 安卓（Via/Firefox/油猴）通用</span>
+        </a>
+        <a class="btn" href="./tno-map-presets-extension.zip" download="tno-map-presets-extension.zip">
+          <span class="btn-title">2. 下载 Chrome/安卓扩展包 (.zip)</span>
+          <span class="btn-sub">安卓「狐猴 / Mises / Kiwi」或电脑 Chrome 可直接加载，免装油猴</span>
         </a>
         <a class="btn" href="./1958_world.tnoevent.json" download="1958_world.tnoevent.json">
-          <span class="btn-title">2. 直接下载 1958 预设文件</span>
-          <span class="btn-sub">手机免装插件通用 · 原站右上角「打开项目」导入即生效（仅 46 KB）</span>
+          <span class="btn-title">3. 直接下载 1958 预设文件</span>
+          <span class="btn-sub">任意手机免装插件 · 原站顶部「打开工程」导入即生效（47 KB）</span>
         </a>
         <a class="btn" href="https://www.tno-event-maker.help/" target="_blank" rel="noopener">
-          <span class="btn-title">3. 打开 TNO 事件生成器原站 ↗</span>
+          <span class="btn-title">4. 打开 TNO 事件生成器原站 ↗</span>
           <span class="btn-sub">切换到左侧「地图」模式即可使用</span>
         </a>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="tab active" id="btnCopyUrl" style="cursor:pointer">📋 一键复制脚本链接（方便粘贴进 Stay / Via）</button>
       </div>
       <div class="note">
         <strong>零影响声明：</strong>本插件与预设文件 100% 在你自己的浏览器本地运行，不向原站服务器发送任何修改请求，不影响原站或其他任何用户。
@@ -189,32 +196,38 @@
     </div>
 
     <div class="card">
-      <div class="kicker" style="margin-bottom:10px">HOW TO USE // 使用方式（选适合你的设备）</div>
+      <div class="kicker" style="margin-bottom:10px">HOW TO USE // 手机 & 电脑安装指南</div>
       <div class="tabs">
-        <button class="tab active" data-tab="mobile-zero">手机免插件（最简单）</button>
-        <button class="tab" data-tab="pc">电脑端（一键按钮）</button>
-        <button class="tab" data-tab="mobile-script">手机装一键按钮</button>
+        <button class="tab active" data-tab="ios">iPhone 装插件</button>
+        <button class="tab" data-tab="android">安卓装插件</button>
+        <button class="tab" data-tab="mobile-zero">手机免插件直用</button>
+        <button class="tab" data-tab="pc">电脑端</button>
       </div>
-      <div class="pane active" id="pane-mobile-zero">
+      <div class="pane active" id="pane-ios">
         <ol>
-          <li>点击上方 <strong>「2. 直接下载 1958 预设文件」</strong>，把 <code>1958_world.tnoevent.json</code> 保存到手机。</li>
+          <li>在 App Store 安装免费插件 <strong>Stay</strong>（或 <strong>Userscripts</strong>），并按提示在「设置 → Safari 浏览器 → 扩展」里开启权限。</li>
+          <li>点上方 <strong>「📋 一键复制脚本链接」</strong>，打开 Stay → 点右上角 <code>+</code> →「从链接添加」粘贴并安装。</li>
+          <li>装好这一次后，以后用 Safari 正常打开 <a href="https://www.tno-event-maker.help/" target="_blank" style="color:var(--teal)">tno-event-maker.help</a> 进「地图」，工具栏会自动出现 <strong>「地图预设 ▾」</strong> 按钮！</li>
+        </ol>
+      </div>
+      <div class="pane" id="pane-android">
+        <ol>
+          <li><strong>方式 A（最像电脑 Chrome，免油猴）</strong>：装 <strong>狐猴浏览器 / Mises / Kiwi</strong> → 点上方 <strong>「2. 下载扩展包 (.zip)」</strong> → 浏览器「扩展程序」里直接导入该 <code>.zip</code>。</li>
+          <li><strong>方式 B（最轻量）</strong>：用 <strong>Via 浏览器</strong> → 点上方 <strong>「1. 安装一键切换插件 (.user.js)」</strong>（或在「设置 → 脚本 → + → 添加链接」粘贴脚本链接）。</li>
+          <li>装一次永久生效，以后每次打开 <a href="https://www.tno-event-maker.help/" target="_blank" style="color:var(--teal)">tno-event-maker.help</a> 进「地图」自动出现 <strong>「地图预设 ▾」</strong>！</li>
+        </ol>
+      </div>
+      <div class="pane" id="pane-mobile-zero">
+        <ol>
+          <li>点击上方 <strong>「3. 直接下载 1958 预设文件」</strong>，把 <code>1958_world.tnoevent.json</code> 保存到手机。</li>
           <li>用任意浏览器打开 <a href="https://www.tno-event-maker.help/" target="_blank" style="color:var(--teal)">www.tno-event-maker.help</a>。</li>
-          <li>点击顶部工具栏的 <strong>「打开项目」</strong>，选中刚下载的 <code>1958_world.tnoevent.json</code>。</li>
-          <li>一秒切换为 1958 现实世界版图！之后照常使用原站「领土编辑」微调你自己的世界观并导出高清图。</li>
+          <li>点击顶部工具栏的 <strong>「打开工程」</strong>，选中刚下载的 <code>1958_world.tnoevent.json</code> 即可一秒切换 1958 版图！</li>
         </ol>
       </div>
       <div class="pane" id="pane-pc">
         <ol>
-          <li>浏览器安装 <strong>Tampermonkey（篡改猴）</strong> 扩展（Chrome / Edge / Firefox 均支持）。</li>
-          <li>点击上方 <strong>「1. 安装一键切换插件」</strong>，在弹出的页面点「安装」。</li>
-          <li>以后每次打开 <a href="https://www.tno-event-maker.help/" target="_blank" style="color:var(--teal)">www.tno-event-maker.help</a> 并点左侧 <strong>「地图」</strong>，顶部工具栏会自动出现 <strong>「地图预设 ▾」</strong> 按钮，点一下即可秒切 <code>1958 现实世界</code> / <code>1962 TNO 原版</code>，还能把自己改好的版图收藏进下拉菜单！</li>
-        </ol>
-      </div>
-      <div class="pane" id="pane-mobile-script">
-        <ol>
-          <li><strong>iPhone（iOS）</strong>：在 App Store 安装免费的 <strong>Userscripts</strong> 或 <strong>Stay</strong> Safari 扩展并启用，然后导入上方 <code>tno-map-presets.user.js</code> 链接。</li>
-          <li><strong>安卓手机</strong>：使用支持油猴脚本的浏览器（如 <strong>Via / 狐猴浏览器 / Firefox</strong>），导入上方 <code>tno-map-presets.user.js</code>。</li>
-          <li>安装一次后，每次打开原站地图模式都会自动出现 <strong>「地图预设 ▾」</strong> 一键按钮，无需任何启动流程。</li>
+          <li>下载上方 <strong>「2. 扩展包 (.zip)」</strong> 解压，在 Chrome 打开 <code>chrome://extensions</code> 打开右上角「开发者模式」→「加载未打包的扩展程序」选中解压后的文件夹即可（免装油猴）。</li>
+          <li>或者装 <strong>Tampermonkey（篡改猴）</strong> 后点上方「1. 安装一键切换插件」直接安装。</li>
         </ol>
       </div>
     </div>
@@ -233,14 +246,27 @@
     </div>
   </div>
   <script>
-    document.querySelectorAll('.tab').forEach(btn => {
+    document.querySelectorAll('.tab[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab[data-tab]').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
       });
     });
+    const copyBtn = document.getElementById('btnCopyUrl');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'tno-map-presets.user.js';
+        try {
+          await navigator.clipboard.writeText(url);
+          copyBtn.textContent = '✅ 已复制脚本链接，直接去 Stay / Via 粘贴即可';
+          setTimeout(() => copyBtn.textContent = '📋 一键复制脚本链接（方便粘贴进 Stay / Via）', 2500);
+        } catch (_) {
+          window.prompt('长按复制脚本链接：', url);
+        }
+      });
+    }
   </script>
 </body>
 </html>
