@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNO 地图预设插件 · 1958 现实世界版图</title>
+  <style>
+    :root {
+      --bg: #0c1114;
+      --panel: #121a1e;
+      --border: rgba(118, 178, 168, 0.34);
+      --accent: #e6c35c;
+      --teal: #72cfc0;
+      --text: #e6efee;
+      --muted: #8ea5a2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at top, #152529 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -1px; left: -1px;
+      width: 14px; height: 14px;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+    .btns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-decoration: none;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: rgba(114, 207, 192, 0.08);
+      color: var(--text);
+      transition: transform 0.12s, border-color 0.12s, background 0.12s;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--teal);
+      background: rgba(114, 207, 192, 0.15);
+    }
+    .btn.primary {
+      border-color: rgba(230, 195, 92, 0.65);
+      background: rgba(230, 195, 92, 0.14);
+    }
+    .btn.primary:hover {
+      border-color: var(--accent);
+      background: rgba(230, 195, 92, 0.22);
+    }
+    .btn-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .btn.primary .btn-title { color: #f7dc84; }
+    .btn-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tab {
+      padding: 6px 12px;
+      font-size: 13px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active {
+      color: #f7dc84;
+      border-color: var(--accent);
+      background: rgba(230, 195, 92, 0.12);
+    }
+    .pane { display: none; font-size: 14px; }
+    .pane.active { display: block; }
+    ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: rgba(255,255,255,0.07);
+      padding: 2px 6px;
+      color: #bceee6;
+    }
+    .grid-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat {
+      border: 1px solid rgba(118, 178, 168, 0.22);
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.02);
+    }
+    .stat-k { font-size: 11px; color: var(--muted); }
+    .stat-v { font-size: 18px; font-weight: 700; color: var(--teal); font-family: ui-monospace, monospace; }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      border-left: 3px solid var(--teal);
+      padding-left: 12px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">TNO EVENT MAKER // ADDON PRESET PACK v1.1</div>
+    <h1>TNO 地图预设插件 · 1958 现实世界</h1>
+    <p class="lead">
+      直接复用 <strong>www.tno-event-maker.help</strong> 原生 WebGL2 地图引擎、地形光影、河流边框与 TNO 同款低饱和配色，
+      一键将 1962 年 TNO 底图切换为 <strong>1958 年 7 月现实世界冷战版图</strong>（并支持收藏你自己的架空世界观版图）。
+    </p>
+
+    <div class="card">
+      <div class="btns">
+        <a class="btn primary" href="./tno-map-presets.user.js">
+          <span class="btn-title">1. 安装一键切换插件 (.user.js)</span>
+          <span class="btn-sub">装一次永久自动出现「地图预设 ▾」按钮（电脑 / 手机支持脚本浏览器）</span>
+        </a>
+        <a class="btn" href="./1958_world.tnoevent.json" download="1958_world.tnoevent.json">
+          <span class="btn-title">2. 直接下载 1958 预设文件</span>
+          <span class="btn-sub">手机免装插件通用 · 原站右上角「打开项目」导入即生效（仅 46 KB）</span>
+        </a>
+        <a class="btn" href="https://www.tno-event-maker.help/" target="_blank" rel="noopener">
+          <span class="btn-title">3. 打开 TNO 事件生成器原站 ↗</span>
+          <span class="btn-sub">切换到左侧「地图」模式即可使用</span>
+        </a>
+      </div>
+      <div class="note">
+        <strong>零影响声明：</strong>本插件与预设文件 100% 在你自己的浏览器本地运行，不向原站服务器发送任何修改请求，不影响原站或其他任何用户。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kicker" style="margin-bottom:10px">HOW TO USE // 使用方式（选适合你的设备）</div>
+      <div class="tabs">
+        <button class="tab active" data-tab="mobile-zero">手机免插件（最简单）</button>
+        <button class="tab" data-tab="pc">电脑端（一键按钮）</button>
+        <button class="tab" data-tab="mobile-script">手机装一键按钮</button>
+      </div>
+      <div class="pane active" id="pane-mobile-zero">
+        <ol>
+          <li>点击上方 <strong>「2. 直接下载 1958 预设文件」</strong>，把 <code>1958_world.tnoevent.json</code> 保存到手机。</li>
+          <li>用任意浏览器打开 <a href="https://www.tno-event-maker.help/" target="_blank" style="color:var(--teal)">www.tno-event-maker.help</a>。</li>
+          <li>点击顶部工具栏的 <strong>「打开项目」</strong>，选中刚下载的 <code>1958_world.tnoevent.json</code>。</li>
+          <li>一秒切换为 1958 现实世界版图！之后照常使用原站「领土编辑」微调你自己的世界观并导出高清图。</li>
+        </ol>
+      </div>
+      <div class="pane" id="pane-pc">
+        <ol>
+          <li>浏览器安装 <strong>Tampermonkey（篡改猴）</strong> 扩展（Chrome / Edge / Firefox 均支持）。</li>
+          <li>点击上方 <strong>「1. 安装一键切换插件」</strong>，在弹出的页面点「安装」。</li>
+          <li>以后每次打开 <a href="https://www.tno-event-maker.help/" target="_blank" style="color:var(--teal)">www.tno-event-maker.help</a> 并点左侧 <strong>「地图」</strong>，顶部工具栏会自动出现 <strong>「地图预设 ▾」</strong> 按钮，点一下即可秒切 <code>1958 现实世界</code> / <code>1962 TNO 原版</code>，还能把自己改好的版图收藏进下拉菜单！</li>
+        </ol>
+      </div>
+      <div class="pane" id="pane-mobile-script">
+        <ol>
+          <li><strong>iPhone（iOS）</strong>：在 App Store 安装免费的 <strong>Userscripts</strong> 或 <strong>Stay</strong> Safari 扩展并启用，然后导入上方 <code>tno-map-presets.user.js</code> 链接。</li>
+          <li><strong>安卓手机</strong>：使用支持油猴脚本的浏览器（如 <strong>Via / 狐猴浏览器 / Firefox</strong>），导入上方 <code>tno-map-presets.user.js</code>。</li>
+          <li>安装一次后，每次打开原站地图模式都会自动出现 <strong>「地图预设 ▾」</strong> 一键按钮，无需任何启动流程。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kicker" style="margin-bottom:6px">DATASET COVERAGE // 1958 版图详情</div>
+      <div class="grid-info">
+        <div class="stat"><div class="stat-k">校准日期</div><div class="stat-v">1958.07</div></div>
+        <div class="stat"><div class="stat-k">覆盖国家/殖民地</div><div class="stat-v">153 个</div></div>
+        <div class="stat"><div class="stat-k">冷战阵营预设</div><div class="stat-v">北约 / 华约 / SEATO</div></div>
+        <div class="stat"><div class="stat-k">文件体积</div><div class="stat-v">~47 KB</div></div>
+      </div>
+      <p class="lead" style="margin:12px 0 0; font-size:13px">
+        涵盖东德/西德、波兰奥得-尼斯线、苏联（含加里宁格勒/波罗的海三国/南萨哈林与千岛群岛）、中华人民共和国与台湾、美管冲绳、南北朝鲜、南北越、东西巴基斯坦、1958 年刚合并的阿拉伯联合共和国（埃及+叙利亚）、法属阿尔及利亚/西非/赤道非洲/马达加斯加、比属刚果、英属非洲与罗得西亚-尼亚萨兰联邦、葡属安哥拉/莫桑比克/果阿/澳门/帝汶、英属香港/新加坡/直布罗陀/马耳他/塞浦路斯等 1958 年真实格局，全部采用 TNO 原版低饱和色板，并清除所有 1962 原版非军事区红框。
+      </p>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
