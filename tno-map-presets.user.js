@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TNO 事件生成器 · 地图预设插件 (含1958现实世界)
 // @namespace    https://hsijocey.github.io/tno-map-1958-preset
-// @version      1.1.4
+// @version      1.1.5
 // @description  在 www.tno-event-maker.help 地图模式添加「地图预设」一键切换按钮（内置1958现实世界冷战版图 & TNO 1962原版，并支持收藏自定义世界观版图预设）。纯本地浏览器运行，不影响原站。
 // @author       Hsijocey
 // @match        https://www.tno-event-maker.help/*
@@ -138,27 +138,25 @@
           display: none !important;
         }
         body[data-type="map"] .tno-preset-mobbar {
-          display: flex !important;
+          display: inline-flex !important;
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          z-index: 60;
           align-items: center;
-          justify-content: space-between;
-          gap: 10px;
-          padding: 8px 12px;
-          background: rgba(14, 18, 22, 0.98);
-          border-bottom: 1px solid rgba(230, 195, 92, 0.45);
-          width: 100%;
-          box-sizing: border-box;
-        }
-        .tno-preset-mobbar .tno-preset-hint {
-          font-size: 13px;
-          color: #b7ebe1;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          gap: 6px;
+          pointer-events: auto;
         }
         #btnMapPresetsMob {
-          font-size: 14px !important;
-          font-weight: 600;
-          padding: 6px 14px !important;
+          font-size: 13px !important;
+          font-weight: 700;
+          padding: 6px 12px !important;
+          background: rgba(16, 21, 25, 0.94) !important;
+          color: #f4f7f6 !important;
+          border: 1px solid rgba(230, 195, 92, 0.85) !important;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+          touch-action: manipulation;
+          white-space: nowrap;
         }
       }
       .tno-preset-pop {
@@ -327,21 +325,20 @@
 
     btnTags.insertAdjacentElement('afterend', wrap);
 
-    // Mobile dedicated bar right under .pvbar so it never clips off horizontal toolbars
+    // Mobile floating pill inside .stage top-right so it never collides with .pvbar controls
+    const stage = document.querySelector('.preview > .stage') || pvbar.parentElement;
+    if (stage && getComputedStyle(stage).position === 'static') {
+      stage.style.position = 'relative';
+    }
     const mobBar = document.createElement('div');
     mobBar.className = 'tno-preset-mobbar only-map';
-    const mobHint = document.createElement('span');
-    mobHint.className = 'tno-preset-hint';
-    mobHint.textContent = '版图预设 · 1958 / 1962 / DIY';
     const mobBtn = document.createElement('button');
     mobBtn.id = 'btnMapPresetsMob';
     mobBtn.type = 'button';
     mobBtn.className = 'small';
-    mobBtn.style.cssText = 'background:#14191d;color:#f0f4f3;border:1px solid rgba(212,178,72,0.65);padding:4px 10px;white-space:nowrap;flex-shrink:0;';
     mobBtn.textContent = '地图预设 ▾';
-    mobBar.appendChild(mobHint);
     mobBar.appendChild(mobBtn);
-    pvbar.insertAdjacentElement('afterend', mobBar);
+    (stage || pvbar.parentElement).appendChild(mobBar);
 
     // Popover panel mounted on body so it never clips inside overflow containers (including mobile)
     const pop = document.createElement('div');
@@ -394,7 +391,6 @@
             const lbl = item.id === 'builtin_1958' ? '预设：1958 ▾' : (item.id === 'builtin_1962' ? '地图预设 ▾' : '预设：' + item.name.slice(0, 6) + ' ▾');
             btn.textContent = lbl;
             mobBtn.textContent = lbl;
-            mobHint.textContent = '当前版图：' + item.name;
             btn.classList.toggle('active-1958', item.id !== 'builtin_1962');
             mobBtn.style.borderColor = item.id !== 'builtin_1962' ? '#e6c35c' : 'rgba(212,178,72,0.65)';
             mobBtn.style.color = item.id !== 'builtin_1962' ? '#f7dc84' : '#f0f4f3';
@@ -493,7 +489,6 @@
             const lbl = '预设：' + name.slice(0, 6) + ' ▾';
             btn.textContent = lbl;
             mobBtn.textContent = lbl;
-            mobHint.textContent = '当前版图：' + name;
             btn.classList.add('active-1958');
             mobBtn.style.borderColor = '#e6c35c';
             mobBtn.style.color = '#f7dc84';
