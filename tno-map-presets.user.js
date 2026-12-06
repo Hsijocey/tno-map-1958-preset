@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TNO 事件生成器 · 地图预设插件 (含1958现实世界)
 // @namespace    https://hsijocey.github.io/tno-map-1958-preset
-// @version      1.1.2
+// @version      1.1.3
 // @description  在 www.tno-event-maker.help 地图模式添加「地图预设」一键切换按钮（内置1958现实世界冷战版图 & TNO 1962原版，并支持收藏自定义世界观版图预设）。纯本地浏览器运行，不影响原站。
 // @author       Hsijocey
 // @match        https://www.tno-event-maker.help/*
@@ -130,13 +130,30 @@
         border-color: #e6c35c;
         box-shadow: 0 0 0 1px rgba(230, 195, 92, 0.35) inset;
       }
+      .tno-preset-mobbar {
+        display: none;
+      }
       @media (max-width: 900px) {
-        div.pvbar {
-          flex-wrap: wrap !important;
-          height: auto !important;
-          max-height: none !important;
-          overflow: visible !important;
-          row-gap: 6px !important;
+        .tno-preset-wrap.desktop-only {
+          display: none !important;
+        }
+        body[data-type="map"] .tno-preset-mobbar {
+          display: flex !important;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          padding: 6px 10px;
+          background: rgba(14, 18, 22, 0.96);
+          border-bottom: 1px solid rgba(130, 178, 170, 0.25);
+          width: 100%;
+          box-sizing: border-box;
+        }
+        .tno-preset-mobbar .tno-preset-hint {
+          font-size: 11px;
+          color: #8ea5a2;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
       }
       .tno-preset-pop {
@@ -293,7 +310,7 @@
     injectStyles();
 
     const wrap = document.createElement('span');
-    wrap.className = 'tno-preset-wrap only-map';
+    wrap.className = 'tno-preset-wrap desktop-only only-map';
 
     const btn = document.createElement('button');
     btn.id = 'btnMapPresets';
@@ -304,6 +321,22 @@
     wrap.appendChild(btn);
 
     btnTags.insertAdjacentElement('afterend', wrap);
+
+    // Mobile dedicated bar right under .pvbar so it never clips off horizontal toolbars
+    const mobBar = document.createElement('div');
+    mobBar.className = 'tno-preset-mobbar only-map';
+    const mobHint = document.createElement('span');
+    mobHint.className = 'tno-preset-hint';
+    mobHint.textContent = '版图预设 · 1958 / 1962 / DIY';
+    const mobBtn = document.createElement('button');
+    mobBtn.id = 'btnMapPresetsMob';
+    mobBtn.type = 'button';
+    mobBtn.className = 'small';
+    mobBtn.style.cssText = 'background:#14191d;color:#f0f4f3;border:1px solid rgba(212,178,72,0.65);padding:4px 10px;white-space:nowrap;flex-shrink:0;';
+    mobBtn.textContent = '地图预设 ▾';
+    mobBar.appendChild(mobHint);
+    mobBar.appendChild(mobBtn);
+    pvbar.insertAdjacentElement('afterend', mobBar);
 
     // Popover panel mounted on body so it never clips inside overflow containers (including mobile)
     const pop = document.createElement('div');
@@ -353,8 +386,13 @@
           if (e.target && e.target.classList.contains('tno-preset-del')) return;
           if (applyProjectData(item.data, item.filename, item.name)) {
             activePresetId = item.id;
-            btn.textContent = item.id === 'builtin_1958' ? '预设：1958 ▾' : (item.id === 'builtin_1962' ? '地图预设 ▾' : '预设：' + item.name.slice(0, 6) + ' ▾');
+            const lbl = item.id === 'builtin_1958' ? '预设：1958 ▾' : (item.id === 'builtin_1962' ? '地图预设 ▾' : '预设：' + item.name.slice(0, 6) + ' ▾');
+            btn.textContent = lbl;
+            mobBtn.textContent = lbl;
+            mobHint.textContent = '当前版图：' + item.name;
             btn.classList.toggle('active-1958', item.id !== 'builtin_1962');
+            mobBtn.style.borderColor = item.id !== 'builtin_1962' ? '#e6c35c' : 'rgba(212,178,72,0.65)';
+            mobBtn.style.color = item.id !== 'builtin_1962' ? '#f7dc84' : '#f0f4f3';
             pop.classList.remove('open');
             renderList();
           }
@@ -378,8 +416,8 @@
       }
     }
 
-    function positionPop() {
-      const r = btn.getBoundingClientRect();
+    function positionPop(anchor) {
+      const r = (anchor || btn).getBoundingClientRect();
       const pw = Math.min(320, window.innerWidth - 20);
       let left = r.left;
       if (left + pw > window.innerWidth - 10) left = window.innerWidth - pw - 10;
@@ -390,18 +428,27 @@
       pop.style.top = top + 'px';
     }
 
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
+    function toggleFrom(anchor) {
       const willOpen = !pop.classList.contains('open');
       if (willOpen) {
         renderList();
-        positionPop();
+        positionPop(anchor);
       }
       pop.classList.toggle('open', willOpen);
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFrom(btn);
+    });
+
+    mobBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFrom(mobBtn);
     });
 
     document.addEventListener('click', (e) => {
-      if (pop.classList.contains('open') && !pop.contains(e.target) && e.target !== btn) {
+      if (pop.classList.contains('open') && !pop.contains(e.target) && e.target !== btn && e.target !== mobBtn) {
         pop.classList.remove('open');
       }
     });
@@ -438,8 +485,13 @@
           if (saveCustomPresets(list)) {
             applyProjectData(obj, file.name, name);
             activePresetId = id;
-            btn.textContent = '预设：' + name.slice(0, 6) + ' ▾';
+            const lbl = '预设：' + name.slice(0, 6) + ' ▾';
+            btn.textContent = lbl;
+            mobBtn.textContent = lbl;
+            mobHint.textContent = '当前版图：' + name;
             btn.classList.add('active-1958');
+            mobBtn.style.borderColor = '#e6c35c';
+            mobBtn.style.color = '#f7dc84';
             pop.classList.remove('open');
             renderList();
           }
