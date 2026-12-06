@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TNO 事件生成器 · 地图预设插件 (含1958现实世界)
 // @namespace    https://hsijocey.github.io/tno-map-1958-preset
-// @version      1.1.1
+// @version      1.1.2
 // @description  在 www.tno-event-maker.help 地图模式添加「地图预设」一键切换按钮（内置1958现实世界冷战版图 & TNO 1962原版，并支持收藏自定义世界观版图预设）。纯本地浏览器运行，不影响原站。
 // @author       Hsijocey
 // @match        https://www.tno-event-maker.help/*
@@ -129,6 +129,15 @@
         color: #f7dc84 !important;
         border-color: #e6c35c;
         box-shadow: 0 0 0 1px rgba(230, 195, 92, 0.35) inset;
+      }
+      @media (max-width: 900px) {
+        div.pvbar {
+          flex-wrap: wrap !important;
+          height: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+          row-gap: 6px !important;
+        }
       }
       .tno-preset-pop {
         position: fixed;
