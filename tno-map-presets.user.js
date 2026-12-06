@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TNO 事件生成器 · 地图预设插件 (含1958现实世界)
 // @namespace    https://hsijocey.github.io/tno-map-1958-preset
-// @version      1.1.3
+// @version      1.1.4
 // @description  在 www.tno-event-maker.help 地图模式添加「地图预设」一键切换按钮（内置1958现实世界冷战版图 & TNO 1962原版，并支持收藏自定义世界观版图预设）。纯本地浏览器运行，不影响原站。
 // @author       Hsijocey
 // @match        https://www.tno-event-maker.help/*
@@ -133,7 +133,7 @@
       .tno-preset-mobbar {
         display: none;
       }
-      @media (max-width: 900px) {
+      @media (max-width: 1150px), (hover: none) and (pointer: coarse) {
         .tno-preset-wrap.desktop-only {
           display: none !important;
         }
@@ -141,19 +141,24 @@
           display: flex !important;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
-          padding: 6px 10px;
-          background: rgba(14, 18, 22, 0.96);
-          border-bottom: 1px solid rgba(130, 178, 170, 0.25);
+          gap: 10px;
+          padding: 8px 12px;
+          background: rgba(14, 18, 22, 0.98);
+          border-bottom: 1px solid rgba(230, 195, 92, 0.45);
           width: 100%;
           box-sizing: border-box;
         }
         .tno-preset-mobbar .tno-preset-hint {
-          font-size: 11px;
-          color: #8ea5a2;
+          font-size: 13px;
+          color: #b7ebe1;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+        }
+        #btnMapPresetsMob {
+          font-size: 14px !important;
+          font-weight: 600;
+          padding: 6px 14px !important;
         }
       }
       .tno-preset-pop {
